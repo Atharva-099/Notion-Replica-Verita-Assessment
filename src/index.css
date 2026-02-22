@@ -1,0 +1,176 @@
+/* ============================================
+   NOTION REPLICA - Design System & Global Styles
+   React + Vite Edition
+   ============================================ */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --font-sans: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Text Colors */
+    --text-primary: rgb(55, 53, 47);
+    --text-secondary: rgba(55, 53, 47, 0.65);
+    --text-tertiary: rgba(55, 53, 47, 0.45);
+    --text-placeholder: rgba(55, 53, 47, 0.35);
+    --text-link: rgb(35, 131, 226);
+    --text-on-accent: #fff;
+
+    /* Background Colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: rgb(251, 251, 250);
+    --bg-sidebar: rgb(247, 247, 245);
+    --bg-hover: rgba(55, 53, 47, 0.04);
+    --bg-active: rgba(55, 53, 47, 0.08);
+    --bg-selected: rgba(35, 131, 226, 0.08);
+    --bg-selected-strong: rgba(35, 131, 226, 0.15);
+
+    /* Block colors */
+    --bg-gray: rgb(241, 241, 239);
+    --bg-brown: rgb(244, 238, 238);
+    --bg-orange: rgb(251, 236, 221);
+    --bg-yellow: rgb(251, 243, 219);
+    --bg-green: rgb(237, 243, 236);
+    --bg-blue: rgb(231, 243, 248);
+    --bg-purple: rgb(244, 240, 247);
+    --bg-pink: rgb(249, 238, 243);
+    --bg-red: rgb(253, 235, 236);
+
+    --text-gray: rgb(120, 119, 116);
+    --text-brown: rgb(159, 107, 83);
+    --text-orange: rgb(217, 115, 13);
+    --text-yellow: rgb(203, 145, 47);
+    --text-green: rgb(68, 131, 97);
+    --text-blue: rgb(51, 126, 169);
+    --text-purple: rgb(144, 101, 176);
+    --text-pink: rgb(193, 76, 138);
+    --text-red: rgb(212, 76, 71);
+
+    /* Borders */
+    --border-default: rgba(55, 53, 47, 0.09);
+    --border-strong: rgba(55, 53, 47, 0.16);
+
+    /* Shadows */
+    --shadow-popup: rgba(15, 15, 15, 0.05) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 3px 6px, rgba(15, 15, 15, 0.2) 0px 9px 24px;
+
+    /* Spacing */
+    --space-1: 2px;
+    --space-2: 4px;
+    --space-3: 6px;
+    --space-4: 8px;
+    --space-5: 12px;
+    --space-6: 16px;
+    --space-7: 20px;
+    --space-8: 24px;
+    --space-9: 32px;
+    --space-10: 40px;
+
+    /* Layout */
+    --sidebar-width: 280px;
+    --editor-max-width: 900px;
+    --topbar-height: 45px;
+
+    /* Radius */
+    --radius-sm: 3px;
+    --radius-md: 4px;
+    --radius-lg: 6px;
+
+    /* Transitions */
+    --transition-fast: 120ms ease;
+    --transition-normal: 200ms ease;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+    --text-primary: rgba(255, 255, 255, 0.9);
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --text-tertiary: rgba(255, 255, 255, 0.4);
+    --text-placeholder: rgba(255, 255, 255, 0.3);
+    --bg-primary: rgb(25, 25, 25);
+    --bg-secondary: rgb(32, 32, 32);
+    --bg-sidebar: rgb(32, 32, 32);
+    --bg-hover: rgba(255, 255, 255, 0.05);
+    --bg-active: rgba(255, 255, 255, 0.08);
+    --bg-selected: rgba(35, 131, 226, 0.15);
+    --bg-selected-strong: rgba(35, 131, 226, 0.25);
+    --bg-gray: rgb(47, 47, 47);
+    --bg-brown: rgb(54, 44, 39);
+    --bg-orange: rgb(60, 43, 24);
+    --bg-yellow: rgb(56, 48, 26);
+    --bg-green: rgb(32, 49, 39);
+    --bg-blue: rgb(29, 44, 54);
+    --bg-purple: rgb(46, 38, 56);
+    --bg-pink: rgb(54, 36, 47);
+    --bg-red: rgb(58, 35, 34);
+    --border-default: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.14);
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    line-height: 1.5;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#root {
+    height: 100vh;
+    width: 100vw;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(55, 53, 47, 0.16);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(55, 53, 47, 0.3);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+::selection {
+    background: var(--bg-selected-strong);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
